@@ -1,15 +1,10 @@
 <?php
-
 require 'database.php';
-
 $id = $_GET['id'];
-
 $isSuccess = $_GET['update'] ?? '';
-
 $stmt = $pdo->prepare('SELECT * FROM books WHERE id = :id;');
 $stmt->execute(['id' => $id]);
 $book = $stmt->fetch();
-
 $stmt = $pdo->prepare(
     'SELECT authors.first_name, authors.last_name
      FROM book_authors
@@ -18,9 +13,7 @@ $stmt = $pdo->prepare(
 );
 $stmt->execute(['id' => $id]);
 $authors = $stmt->fetchAll();
-
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,19 +22,16 @@ $authors = $stmt->fetchAll();
     <title><?= $book['title']; ?></title>
 </head>
 <body>
-    
 <?php if ( $isSuccess == 'success' ) { ?>
-
 <span style="display: flex; justify-content: center; color: forestgreen; font-weight: bold; font-size: larger;">Changes saved</span>
-
 <?php } ?>
 <h1><?= $book['title']; ?></h1>
 <?php foreach ($authors as $author) { ?>
 <h2><?= $author['first_name'] . ' ' . $author['last_name']; ?></h2>
 <?php } ?>
-
-<a href="edit.php?id=<?= $book['id']; ?>">Change</a>
+<a href="edit.php?id=<?= $book['id']; ?>">Edit</a>
+<br>
+<br>
 <a href="./">Back to list</a>
-
 </body>
 </html>
